@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(90deg, #131313 0%, #3d3d3d 100%);
+}
+body header {
+  display: flex;
+  justify-content: center;
+}
+body header div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body header div h1 {
+  color: white;
+  margin: 10px 0 0 0;
+}
+body header div p {
+  color: #c7c7c7;
+}
+body main div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body main div #username,
+body main div #password {
+  width: 250px;
+  height: 30px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px 0;
+}
+body main div .remember {
+  color: rgb(255, 0, 0);
+}
+body main div #submit {
+  display: flex;
+  margin-top: 20px;
+  justify-self: center;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body main div #submit:hover {
+  background-color: #245025;
+}
+body main #LogOff {
+  display: flex;
+  margin-top: 50px;
+  justify-self: center;
+  padding: 10px 20px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body main #LogOff:hover {
+  background-color: #a61212;
+}
+body .div {
+  margin-top: 50px;
+  width: 100%;
+  border: 5px solid white;
+}
+body section {
+  background: linear-gradient(90deg, #ffffff 0%, #989898 100%);
+}
+body section h1 {
+  color: rgb(0, 0, 0);
+  text-align: center;
+}
+body section #cart {
+  display: flex;
+  margin-top: 50px;
+  justify-self: center;
+  padding: 10px 20px;
+  background-color: #784caf;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body section #cart:hover {
+  background-color: #4b2d6b;
+}
+body section #cartList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  border: 5px solid white;
+  border-radius: 10px;
+  width: 300px;
+}
+body section #cartList li {
+  color: white;
+  margin: 5px 0;
+}
+body section #clearCart {
+  display: flex;
+  margin-top: 20px;
+  justify-self: center;
+  padding: 10px 20px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body section #clearCart:hover {
+  background-color: #a61212;
+}
+body section .products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+body section .products .product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  width: 200px;
+}
+body section .products .product .add-to-cart {
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #de37ea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body section .products .product .add-to-cart:hover {
+  background-color: #612266;
+}
+body section .products .product #removeBTN {
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+body section .products .product #removeBTN:hover {
+  background-color: #a61212;
+}
+body section .products .product1 {
+  border: 5px solid red;
+}
+body section .products .product2 {
+  border: 5px solid rgb(251, 247, 7);
+}
+body section .products .product3 {
+  border: 5px solid rgb(137, 7, 251);
+}/*# sourceMappingURL=style.css.map */

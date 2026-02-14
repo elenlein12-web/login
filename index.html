@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>log in / Market</title>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Log In/sign up</h1>
+        <p>enter your credentials to either log in or sign up</p>
+      </div>
+    </header>
+    <main>
+      <div>
+        <input type="text" id="username" placeholder="username" />
+        <input type="password" id="password" placeholder="password" />
+        <input type="checkbox" id="remember" />
+        <label for="remember" class="remember">Remember me?</label>
+        <input type="submit" id="submit" value="Log In" />
+      </div>
+      <button id="LogOff">Log Off</button>
+    </main>
+    <div class="div"></div>
+    <section>
+      <h1>Market</h1>
+      <button id="cart">See Cart</button>
+      <ul id="cartList"></ul>
+      <button id="clearCart">Clear Cart</button>
+      <div class="products">
+        <div class="product product1">
+          <h2>🍎 Apple</h2>
+          <p>Price: $10</p>
+          <button id="prod1" class="add-to-cart">Add to Cart</button>
+          <button id="removeBTN1">Remove Item</button>
+        </div>
+        <div class="product product2">
+          <h2>🍌 Banana</h2>
+          <p>Price: $20</p>
+          <button id="prod2" class="add-to-cart">Add to Cart</button>
+          <button id="removeBTN2">Remove Item</button>
+        </div>
+        <div class="product product3">
+          <h2>🍇 Grape</h2>
+          <p>Price: $30</p>
+          <button id="prod3" class="add-to-cart">Add to Cart</button>
+          <button id="removeBTN3">Remove Item</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+        //1
+      let username = document.getElementById("username");
+      let password = document.getElementById("password");
+      let checkbox = document.getElementById("remember");
+      let submit = document.getElementById("submit");
+      let logOff = document.getElementById("LogOff");
+
+      submit.addEventListener("click", () => {
+        if (checkbox.checked) {
+          localStorage.setItem("username", username.value);
+          localStorage.setItem("password", password.value);
+        }
+      });
+      let storedUsername = localStorage.getItem("username");
+      if (storedUsername) {
+        console.log("automatically logged in as " + storedUsername);
+      }
+      let storedUsername1 = sessionStorage.getItem("username");
+      if (storedUsername1) {
+        console.log("automatically logged in as " + storedUsername1);
+      }
+
+      if (submit) {
+        document.cookie = "username=" + username.value + "; max-age=60; path=/";
+      }
+      function LogOff() {
+        localStorage.removeItem("username");
+        localStorage.removeItem("password");
+        sessionStorage.removeItem("username");
+        document.cookie = "username=; expires=; path=/;";
+        console.log("logged off from timeout");
+      }
+      if (!document.cookie.includes("username=") === true) {
+        LogOff();
+      }
+
+      logOff.addEventListener("click", () => {
+        localStorage.removeItem("username");
+        localStorage.removeItem("password");
+        sessionStorage.removeItem("username");
+        document.cookie = "username=; expires=; path=/;";
+        console.log("logged off");
+      });
+
+      //2
+      let cart = [];
+      let product = document.getElementsByClassName("product");
+      let apple = {
+        name: "apple",
+        price: 10,
+      };
+      let banana = {
+        name: "banana",
+        price: 20,
+      };
+      let grape = {
+        name: "grape",
+        price: 30,
+      };
+      document
+        .getElementsByClassName("add-to-cart")[0]
+        .addEventListener("click", () => {
+          cart.push(apple);
+          console.log("added apple to cart");
+          console.log(cart);
+          localStorage.setItem("cart", JSON.stringify(cart));
+        });
+      document
+        .getElementsByClassName("add-to-cart")[1]
+        .addEventListener("click", () => {
+          cart.push(banana);
+          console.log("added banana to cart");
+          console.log(cart);
+          localStorage.setItem("cart", JSON.stringify(cart));
+        });
+      document
+        .getElementsByClassName("add-to-cart")[2]
+        .addEventListener("click", () => {
+          cart.push(grape);
+          console.log("added grape to cart");
+          console.log(cart);
+          localStorage.setItem("cart", JSON.stringify(cart));
+        });
+      const cartButton = document.getElementById("cart");
+      cartButton.addEventListener("click", () => {
+        const cartList = document.getElementById("cartList");
+        cartList.innerHTML = "";
+        const storedCart = localStorage.getItem("cart");
+        if (storedCart) {
+          const cartItems = JSON.parse(storedCart);
+          cartItems.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item.name + " - $" + item.price;
+            cartList.appendChild(li);
+          });
+          const sum = document.createElement("p");
+          sum.textContent =
+            "Total: $" +
+            cartItems.reduce((total, item) => total + item.price, 0);
+          cartList.appendChild(sum);
+        } else {
+          const li = document.createElement("li");
+          li.textContent = "Cart is empty";
+          cartList.appendChild(li);
+        }
+      });
+      function removeFromCart(index) {
+        const storedCart = localStorage.getItem("cart");
+        if (storedCart) {
+          const cartItems = JSON.parse(storedCart);
+          cartItems.splice(index, 1);
+          localStorage.setItem("cart", JSON.stringify(cartItems));
+          console.log("Item removed from cart");
+          cartButton.click();
+        }
+      }
+
+      const removeButton1 = document.getElementById("removeBTN1");
+      removeButton1.addEventListener("click", () => {
+        removeFromCart(0);
+      });
+      const removeButton2 = document.getElementById("removeBTN2");
+      removeButton2.addEventListener("click", () => {
+        removeFromCart(1);
+      });
+      const removeButton3 = document.getElementById("removeBTN3");
+      removeButton3.addEventListener("click", () => {
+        removeFromCart(2);
+      });
+      const clearCartButton = document.getElementById("clearCart");
+      clearCartButton.addEventListener("click", () => {
+        localStorage.removeItem("cart");
+        cartList.innerHTML = "";
+        console.log("Cart cleared");
+      });
+    </script>
+  </body>
+</html>
